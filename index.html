@@ -1588,6 +1588,34 @@ function updateSimulator() {
 // ============================================================
 // 8. EQUITY DATA DASHBOARD — REAL DATA ONLY
 // ============================================================
+// ---- CONFIG -------------------------------------------------
+// Free key, 30-second signup: https://api.census.gov/data/key_signup.html
+// The Census API began REQUIRING a key in 2025; without one, median income,
+// poverty rate and uninsured rate all silently fail.
+const CENSUS_API_KEY = "ec5fd36353c75b8763b49a347ed5641d7243c365";
+const CENSUS_YEAR    = "2023";           // latest ACS 5-year release
+const PLACES_DATASET = "kee5-23sr";      // CDC PLACES: ZCTA Data, 2025 release
+
+// Composite score weights (must sum to 1.0). Renormalized over whatever loads.
+const EQUITY_WEIGHTS = {
+  poverty:   0.22,
+  income:    0.20,
+  uninsured: 0.22,
+  smoking:   0.24,
+  aqi:       0.12
+};
+
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+
+// Each returns a 0..1 "burden" value, 1 = worst case.
+const BURDEN = {
+  poverty:   (pct)  => clamp01(pct / 35),                 // 0% -> 0, 35%+ -> 1
+  income:    (usd)  => clamp01((85000 - usd) / 55000),    // $85k+ -> 0, $30k -> 1
+  uninsured: (pct)  => clamp01(pct / 30),                 // 0% -> 0, 30%+ -> 1
+  smoking:   (pct)  => clamp01((pct - 8) / 20),           // 8% -> 0, 28%+ -> 1
+  aqi:       (aqi)  => clamp01(aqi / 150)                 // 0 -> 0, 150+ -> 1
+};
+
 async function fetchNationalData(zip) {
   let result = {
     error: false,
@@ -1600,10 +1628,14 @@ async function fetchNationalData(zip) {
     sm: 'Not available',
     p: 'Not available',
     lat: null,
-    lon: null
+    lon: null,
+    raw: {},          // numeric values, keyed by factor
+    available: [],    // factor names that actually loaded
+    missing: [],      // factor names that did not
+    sources: {}       // factor -> where the number came from
   };
 
-  // 1. Real city/state from Zippopotamus
+  // 1. City/state/coords from Zippopotamus (blocking — everything else needs it)
   try {
     const zipRes = await fetch(`https://api.zippopotam.us/us/${zip}`);
     if (!zipRes.ok) return { error: true };
@@ -1614,70 +1646,115 @@ async function fetchNationalData(zip) {
     result.lon = zipData.places[0].longitude;
   } catch (err) { return { error: true }; }
 
-  // 2. Real AQI from Open-Meteo
+  // 2-4. Fire the three data sources in parallel.
+  const aqiUrl = (result.lat && result.lon)
+    ? `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${result.lat}&longitude=${result.lon}&current=us_aqi`
+    : null;
+
+  const censusVars = 'DP03_0062E,DP03_0099PE,DP03_0128PE'; // income, uninsured %, all-people poverty %
+  const keyParam   = (CENSUS_API_KEY && !CENSUS_API_KEY.startsWith('PASTE_'))
+    ? `&key=${CENSUS_API_KEY}` : '';
+  const censusUrl  = `https://api.census.gov/data/${CENSUS_YEAR}/acs/acs5/profile`
+                   + `?get=${censusVars}&for=zip%20code%20tabulation%20area:${zip}${keyParam}`;
+
+  // CDC moved off chronicdata.cdc.gov; the ZCTA table is now a flat row per zip.
+  const cdcUrl = `https://data.cdc.gov/resource/${PLACES_DATASET}.json?zcta5=${zip}`;
+
+  const getJson = async (url) => {
+    if (!url) return null;
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
+    return await r.json();
+  };
+
+  const [aqiOut, censusOut, cdcOut] = await Promise.allSettled([
+    getJson(aqiUrl), getJson(censusUrl), getJson(cdcUrl)
+  ]);
+
+  // --- Air quality (Open-Meteo, no key) ---
   try {
-    if (result.lat && result.lon) {
-      const aqiRes = await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${result.lat}&longitude=${result.lon}&current=us_aqi`);
-      if (aqiRes.ok) {
-        const aqiData = await aqiRes.json();
-        const aqi = aqiData.current.us_aqi;
-        if (aqi !== null && aqi !== undefined) {
-          if (aqi <= 50)       result.a = 'Good';
-          else if (aqi <= 100) result.a = 'Moderate';
-          else                 result.a = 'Poor';
+    if (aqiOut.status === 'fulfilled' && aqiOut.value) {
+      const aqi = aqiOut.value?.current?.us_aqi;
+      if (aqi !== null && aqi !== undefined && !isNaN(aqi)) {
+        result.raw.aqi = Number(aqi);
+        result.a = (aqi <= 50) ? 'Good' : (aqi <= 100) ? 'Moderate' : 'Poor';
+        result.sources.aqi = 'Open-Meteo';
+      }
+    } else if (aqiOut.status === 'rejected') {
+      console.warn('AQI fetch failed:', aqiOut.reason);
+    }
+  } catch (e) { console.warn('AQI parse failed:', e); }
+
+  // --- Census ACS: income, uninsured, poverty (REQUIRES API KEY) ---
+  try {
+    if (censusOut.status === 'fulfilled' && Array.isArray(censusOut.value) && censusOut.value.length > 1) {
+      const row  = censusOut.value[1];
+      const inc  = parseInt(row[0], 10);
+      const unin = parseFloat(row[1]);
+      const pov  = parseFloat(row[2]);
+      // Census uses large negative sentinels (-666666666) for suppressed values.
+      if (!isNaN(inc) && inc > 0) {
+        result.raw.income = inc;
+        result.i = '$' + inc.toLocaleString();
+        result.sources.income = `ACS ${CENSUS_YEAR} 5-yr`;
+      }
+      if (!isNaN(unin) && unin >= 0) {
+        result.raw.uninsured = unin;
+        result.u = unin.toFixed(1) + '%';
+        result.sources.uninsured = `ACS ${CENSUS_YEAR} 5-yr`;
+      }
+      if (!isNaN(pov) && pov >= 0) {
+        result.raw.poverty = pov;
+        result.p = pov.toFixed(1) + '%';
+        result.sources.poverty = `ACS ${CENSUS_YEAR} 5-yr`;
+      }
+    } else if (censusOut.status === 'rejected') {
+      console.warn('Census fetch failed (is CENSUS_API_KEY set?):', censusOut.reason);
+    }
+  } catch (e) { console.warn('Census parse failed:', e); }
+
+  // --- CDC PLACES: smoking rate, plus uninsured fallback ---
+  try {
+    if (cdcOut.status === 'fulfilled' && Array.isArray(cdcOut.value) && cdcOut.value.length > 0) {
+      const row = cdcOut.value[0];
+      const sm  = parseFloat(row.csmoking_crudeprev);
+      if (!isNaN(sm)) {
+        result.raw.smoking = sm;
+        result.sm = sm.toFixed(1) + '%';
+        result.sources.smoking = 'CDC PLACES 2025';
+      }
+      // If Census didn't give us an uninsured rate, PLACES has one (adults 18-64).
+      if (result.raw.uninsured === undefined) {
+        const acc = parseFloat(row.access2_crudeprev);
+        if (!isNaN(acc)) {
+          result.raw.uninsured = acc;
+          result.u = acc.toFixed(1) + '%';
+          result.sources.uninsured = 'CDC PLACES 2025 (adults 18-64)';
         }
       }
+    } else if (cdcOut.status === 'rejected') {
+      console.warn('CDC PLACES fetch failed:', cdcOut.reason);
     }
-  } catch(e) { console.log('AQI fetch failed:', e); }
+  } catch (e) { console.warn('CDC parse failed:', e); }
 
-  // 3. Real Census data
-  try {
-    const censusRes = await fetch(`https://api.census.gov/data/2022/acs/acs5/profile?get=DP03_0062E,DP03_0099PE,DP03_0119PE&for=zip%20code%20tabulation%20area:${zip}`);
-    if (censusRes.ok) {
-      const cData = await censusRes.json();
-      if (cData && cData.length > 1) {
-        const inc  = parseInt(cData[1][0]);
-        const unin = parseFloat(cData[1][1]);
-        const pov  = parseFloat(cData[1][2]);
-        if (inc > 0)    result.i = '$' + inc.toLocaleString();
-        if (unin >= 0)  result.u = unin.toFixed(1) + '%';
-        if (pov >= 0)   result.p = pov.toFixed(1) + '%';
-      }
-    }
-  } catch(e) { console.log('Census fetch failed:', e); }
-
-  // 4. Real CDC PLACES smoking rate
-  try {
-    const cdcRes = await fetch(`https://chronicdata.cdc.gov/resource/yswa-pfgw.json?locationname=${zip}&measureid=CSMOKING`);
-    if (cdcRes.ok) {
-      const cdcData = await cdcRes.json();
-      if (cdcData && cdcData.length > 0 && cdcData[0].data_value)
-        result.sm = parseFloat(cdcData[0].data_value).toFixed(1) + '%';
-    }
-  } catch(e) { console.log('CDC fetch failed:', e); }
-
-  // Equity score from real data only
-  let score = 100;
-  if (result.i !== 'Not available') {
-    const inc = parseInt(result.i.replace(/[^0-9]/g, ''));
-    if (inc < 40000)      score -= 25;
-    else if (inc < 60000) score -= 15;
-    else if (inc < 80000) score -= 5;
+  // --- Composite score: weighted, renormalized over available factors ---
+  let weighted = 0, totalWeight = 0;
+  for (const factor of Object.keys(EQUITY_WEIGHTS)) {
+    const val = result.raw[factor];
+    if (val === undefined || val === null || isNaN(val)) { result.missing.push(factor); continue; }
+    const w = EQUITY_WEIGHTS[factor];
+    weighted    += w * BURDEN[factor](val);
+    totalWeight += w;
+    result.available.push(factor);
   }
-  if (result.u !== 'Not available') {
-    const unin = parseFloat(result.u);
-    if (unin > 15)      score -= 20;
-    else if (unin > 10) score -= 10;
-  }
-  if (result.p !== 'Not available') {
-    const pov = parseFloat(result.p);
-    if (pov > 20)      score -= 15;
-    else if (pov > 10) score -= 5;
-  }
-  if (result.a === 'Poor')     score -= 15;
-  else if (result.a === 'Moderate') score -= 5;
 
-  result.s = Math.max(10, Math.min(99, score));
+  if (totalWeight === 0) {
+    result.s = null;                                   // nothing loaded — don't fake a number
+  } else {
+    const burden = weighted / totalWeight;             // renormalize
+    result.s = Math.round(Math.max(10, Math.min(99, 100 - 90 * burden)));
+  }
+  result.coverage = { have: result.available.length, total: Object.keys(EQUITY_WEIGHTS).length };
   return result;
 }
 
@@ -1714,11 +1791,17 @@ async function generateEquityReport() {
   document.getElementById('eqNeighborhoodDisplay').innerText = `${data.n}, ${data.c}`;
 
   const circle = document.getElementById('eqScoreCircle');
-  circle.style.strokeDasharray = `${data.s}, 100`;
-  document.getElementById('eqScoreDisplay').innerText = data.s;
-  if (data.s >= 70)      circle.style.stroke = "#059669";
-  else if (data.s < 45)  circle.style.stroke = "#e11d48";
-  else                   circle.style.stroke = "#d97706";
+  if (data.s === null) {
+    circle.style.strokeDasharray = `0, 100`;
+    document.getElementById('eqScoreDisplay').innerText = '—';
+    circle.style.stroke = "#94a3b8";
+  } else {
+    circle.style.strokeDasharray = `${data.s}, 100`;
+    document.getElementById('eqScoreDisplay').innerText = data.s;
+    if (data.s >= 70)      circle.style.stroke = "#059669";
+    else if (data.s < 45)  circle.style.stroke = "#e11d48";
+    else                   circle.style.stroke = "#d97706";
+  }
 
   updateMetricUI('Poverty',   data.p, data.p !== 'Not available' && parseFloat(data.p) > 20, data.p !== 'Not available' && parseFloat(data.p) < 10);
   updateMetricUI('AQI',       data.a, data.a === 'Poor', data.a === 'Good');
@@ -1732,14 +1815,26 @@ async function generateEquityReport() {
   document.getElementById('barValSmoke').innerText  = (data.sm !== 'Not available') ? data.sm : '—';
   document.getElementById('barZipSmoke').style.width = (data.sm !== 'Not available') ? data.sm : '0%';
 
-  // Narrative — only real facts
+  // Narrative — only real facts, and always disclose data coverage
+  const LABELS = { poverty: 'poverty rate', income: 'median income',
+                   uninsured: 'uninsured rate', smoking: 'smoking rate', aqi: 'air quality' };
   const facts = [];
-  facts.push(`In ${data.n}, residents have a composite equity score of ${data.s}/100.`);
-  if (data.a === 'Poor')     facts.push("Air quality data shows elevated pollution levels that may increase baseline lung disease risk.");
+  if (data.s !== null) {
+    facts.push(`In ${data.n}, residents have a composite equity score of ${data.s}/100, `
+             + `based on ${data.coverage.have} of ${data.coverage.total} indicators.`);
+  } else {
+    facts.push(`No public health or economic indicators are currently published for ${data.n}, so no composite score can be calculated.`);
+  }
+  if (data.a === 'Poor')     facts.push("Air quality shows elevated pollution levels that may increase baseline lung disease risk.");
   if (data.a === 'Moderate') facts.push("Air quality is at a moderate level — worth monitoring for those with respiratory conditions.");
-  if (data.i !== 'Not available' && incVal < 40000) facts.push("Median household income suggests economic barriers to preventative care.");
-  if (data.u !== 'Not available' && parseFloat(data.u) > 15) facts.push("A high uninsured rate indicates significant gaps in healthcare access.");
-  if (data.p === 'Not available' || data.sm === 'Not available') facts.push("Some local health data is not yet published by the CDC/Census for this postal code — only confirmed data is shown.");
+  if (data.raw.income !== undefined && data.raw.income < 40000) facts.push("Median household income suggests economic barriers to preventative care.");
+  if (data.raw.uninsured !== undefined && data.raw.uninsured > 15) facts.push("A high uninsured rate indicates significant gaps in healthcare access.");
+  if (data.raw.poverty !== undefined && data.raw.poverty > 20) facts.push("More than one in five residents lives below the federal poverty level.");
+  if (data.raw.smoking !== undefined && data.raw.smoking > 20) facts.push("Adult smoking prevalence here is well above the national average of ~11%.");
+  if (data.missing.length > 0) {
+    facts.push(`Not published for this postal code: ${data.missing.map(m => LABELS[m]).join(', ')}. `
+             + `The score is calculated from the remaining indicators only.`);
+  }
   document.getElementById('eqNarrative').innerText = facts.join(" ");
 }
 
