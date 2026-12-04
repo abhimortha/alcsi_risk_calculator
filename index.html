@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f5f0">
+  <title>LungIQ | Lung Cancer Risk Calculator &amp; Screening Access</title>
+  <meta name="description" content="Calculate your 6-year lung cancer risk in 30 seconds with the clinical PLCOm2012 model, check $0 screening eligibility, and inspect live zip-code health data.">
+  <meta property="og:title" content="LungIQ | Lung Cancer Risk Calculator &amp; Screening Access">
+  <meta property="og:description" content="Anonymous 30-second PLCOm2012 risk assessment, zip-code health equity data, and scan cost navigation.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Cpath d='M16 6v10m0-6c-4 0-8 4-8 10 0 3 2 5 4.5 5 2 0 3.5-1.5 3.5-4V10zm0 0c4 0 8 4 8 10 0 3-2 5-4.5 5-2 0-3.5-1.5-3.5-4V10z' fill='none' stroke='%23f7f5f0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <button type="button" class="brand-btn" data-view="home" aria-label="LungIQ home">
+        <svg class="brand-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 4v8"/>
+          <path d="M12 8c-3.5 0-7 3.5-7 8.5 0 2.5 1.8 4 3.8 4 1.8 0 3.2-1.2 3.2-3.5V8z"/>
+          <path d="M12 8c3.5 0 7 3.5 7 8.5 0 2.5-1.8 4-3.8 4-1.8 0-3.2-1.2-3.2-3.5V8z"/>
+        </svg>
+        <span class="brand-name">LungIQ</span>
+      </button>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><button type="button" class="nav-link is-active" data-view="home" aria-current="page">Home</button></li>
+          <li><button type="button" class="nav-link" data-view="equity-data">National data</button></li>
+          <li><button type="button" class="nav-link" data-view="resources">Financial guide</button></li>
+          <li><button type="button" class="nav-link" data-view="community">Community kits</button></li>
+          <li><button type="button" class="nav-link" data-view="chatbot">LungCoach</button></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary" data-view="calculator">Check my risk</button>
+        <button type="button" class="menu-toggle" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="Open navigation menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-drawer" id="mobileNav" aria-label="Mobile navigation" hidden>
+      <ul class="mobile-nav-list">
+        <li><button type="button" class="mobile-nav-link is-active" data-view="home" aria-current="page">Home</button></li>
+        <li><button type="button" class="mobile-nav-link" data-view="calculator">Check my risk</button></li>
+        <li><button type="button" class="mobile-nav-link" data-view="equity-data">National data</button></li>
+        <li><button type="button" class="mobile-nav-link" data-view="resources">Financial guide</button></li>
+        <li><button type="button" class="mobile-nav-link" data-view="community">Community kits</button></li>
+        <li><button type="button" class="mobile-nav-link" data-view="chatbot">LungCoach</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="site-main" tabindex="-1">
+
+    <!-- ================= HOME ================= -->
+    <section id="home" class="view-section is-active" aria-labelledby="home-title">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Clinical PLCOm2012 assessment</p>
+            <h1 id="home-title">Check your lung cancer risk in 30 seconds.</h1>
+            <p class="lead">
+              Get your 6-year clinical risk estimate, check USPSTF 2021 screening eligibility, and locate low-cost or $0 CT scan options near your zip code. No account or name required.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary btn-lg" data-view="calculator">Check my risk</button>
+              <button type="button" class="btn btn-secondary btn-lg" data-view="equity-data">Inspect zip data</button>
+            </div>
+          </div>
+
+          <aside class="hero-facts" aria-label="Key screening facts">
+            <dl class="fact-list">
+              <div class="fact-item">
+                <dt>Stage I 5-year survival</dt>
+                <dd>80%+</dd>
+              </div>
+              <div class="fact-item">
+                <dt>Eligible Medicare, Medicaid, and ACA copay</dt>
+                <dd>$0</dd>
+              </div>
+              <div class="fact-item">
+                <dt>Low-dose CT scan duration</dt>
+                <dd>10 min</dd>
+              </div>
+            </dl>
+            <p class="fact-note">
+              Early-stage detection raises survival roughly fourfold compared with late-stage diagnosis.
+            </p>
+          </aside>
+        </div>
+
+        <div class="section-block">
+          <div class="section-head">
+            <h2>Tools on this platform</h2>
+          </div>
+
+          <div class="platform-grid">
+            <article class="card card-featured">
+              <h3>Risk calculator</h3>
+              <p>Runs the validated PLCOm2012 model across age, smoking history, BMI, and COPD to check screening eligibility.</p>
+              <button type="button" class="text-link" data-view="calculator">Start assessment</button>
+            </article>
+
+            <article class="card">
+              <h3>National zip data</h3>
+              <p>Pulls live poverty, median income, uninsured rate, adult smoking prevalence, and air quality for any US zip code.</p>
+              <button type="button" class="text-link" data-view="equity-data">Look up zip code</button>
+            </article>
+
+            <article class="card">
+              <h3>Financial guide</h3>
+              <p>Shows legal coverage rules by insurance type and estimates lost wages for a 2-to-4 hour scan visit.</p>
+              <button type="button" class="text-link" data-view="resources">Estimate scan cost</button>
+            </article>
+
+            <article class="card">
+              <h3>Community kits</h3>
+              <p>Printable one-page flyers and scripts built for barbershops, faith groups, schools, and rec centers.</p>
+              <button type="button" class="text-link" data-view="community">Download print kits</button>
+            </article>
+          </div>
+        </div>
+
+        <div class="sources-strip" aria-labelledby="sources-heading">
+          <h2 id="sources-heading" class="sources-title">Live public data sources</h2>
+          <ul class="sources-list">
+            <li>US Census Bureau ACS 5-Year</li>
+            <li>CDC PLACES ZCTA</li>
+            <li>Open-Meteo US AQI</li>
+            <li>PLCOm2012 Clinical Model</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CALCULATOR ================= -->
+    <section id="calculator" class="view-section" aria-labelledby="calc-title" hidden>
+      <div class="container container-narrow">
+        <div class="page-intro">
+          <h2 id="calc-title">Lung cancer risk assessment</h2>
+          <p class="lead">Answer four short sections. All entries stay anonymous and calculate locally in your browser.</p>
+          <div class="progress-bar-wrap" aria-live="polite">
+            <div class="progress-meta">
+              <span id="formProgressText">Section 1 of 4: Location and coverage</span>
+              <span id="fieldsComplete">0 of 6 required fields complete</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="formProgressBar">
+              <div class="progress-fill" id="formProgressFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <aside id="retakePromptCard" class="retake-card" aria-labelledby="retakePromptTitle" hidden>
+          <div class="retake-copy">
+            <p class="eyebrow">Previous assessment saved</p>
+            <h3 id="retakePromptTitle">Taking the assessment again?</h3>
+            <p id="retakeStatusText" class="muted">
+              Your previous check was already logged once anonymously. Choose an option below or simply continue—your results always update right away.
+            </p>
+          </div>
+          <div class="retake-actions" role="group" aria-label="Retake mode">
+            <button type="button" id="retakeExploreBtn" class="retake-choice is-selected" aria-pressed="true">
+              <span class="retake-choice-title">Exploring or adjusting answers</span>
+              <span class="retake-choice-desc">Keeps current entries; skips duplicate logging</span>
+            </button>
+            <button type="button" id="retakeNewPersonBtn" class="retake-choice" aria-pressed="false">
+              <span class="retake-choice-title">I&rsquo;m a different person</span>
+              <span class="retake-choice-desc">Clears form &amp; logs one new anonymous entry</span>
+            </button>
+          </div>
+        </aside>
+
+        <form id="lungRiskForm" class="assessment-form" novalidate>
+          <!-- Section 1: Location -->
+          <section class="form-card" id="section-location" aria-labelledby="step1-heading">
+            <h3 id="step1-heading" class="form-section-title">1. Location and coverage</h3>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="zipCode">US zip code</label>
+                <input
+                  type="text"
+                  id="zipCode"
+                  name="zipCode"
+                  inputmode="numeric"
+                  autocomplete="postal-code"
+                  maxlength="5"
+                  placeholder="46032"
+                  required
+                  aria-describedby="zipCodeHint zipCodeError"
+                  class="form-input-track"
+                >
+                <p id="zipCodeHint" class="field-hint">Used to match nearby clinics and state data.</p>
+                <p id="zipCodeError" class="field-error" role="alert" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="areaType">Area type</label>
+                <select id="areaType" name="areaType" required aria-describedby="areaTypeError" class="form-input-track">
+                  <option value="" disabled selected>Select area type</option>
+                  <option value="City (urban)">City (urban)</option>
+                  <option value="Suburb">Suburb</option>
+                  <option value="Rural">Rural</option>
+                </select>
+                <p id="areaTypeError" class="field-error" role="alert" hidden></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="insurance">Insurance status</label>
+              <select id="insurance" name="insurance" required aria-describedby="insuranceError" class="form-input-track">
+                <option value="" disabled selected>Select coverage</option>
+                <option value="uninsured">Uninsured / no coverage</option>
+                <option value="medicaid">Medicaid</option>
+                <option value="medicare">Medicare</option>
+                <option value="private">Private / employer insurance</option>
+              </select>
+              <p id="insuranceError" class="field-error" role="alert" hidden></p>
+            </div>
+
+            <div id="uninsuredBanner" class="callout callout-success" role="status" aria-live="polite" hidden>
+              <p>Federally Qualified Health Centers (FQHCs) offer sliding-scale and $0 screening referrals regardless of insurance. We will list local options in your results.</p>
+            </div>
+          </section>
+
+          <!-- Section 2: Personal profile -->
+          <section class="form-card" id="section-about" aria-labelledby="step2-heading">
+            <h3 id="step2-heading" class="form-section-title">2. Personal profile</h3>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="age">Age</label>
+                <input
+                  type="number"
+                  id="age"
+                  name="age"
+                  inputmode="numeric"
+                  min="15"
+                  max="90"
+                  placeholder="55"
+                  required
+                  aria-describedby="ageError"
+                  class="form-input-track"
+                >
+                <p id="ageError" class="field-error" role="alert" aria-live="polite" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="raceInput">Race or ethnicity <span class="optional-tag">(optional)</span></label>
+                <select id="raceInput" name="race" class="form-input-track">
+                  <option value="White">Prefer not to answer</option>
+                  <option value="Black">Black</option>
+                  <option value="Hispanic">Hispanic or Latino</option>
+                  <option value="White">White</option>
+                  <option value="Asian">Asian</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="education">Highest education level</label>
+              <select id="education" name="education" required class="form-input-track">
+                <option value="0">Less than high school</option>
+                <option value="0">High school diploma or GED</option>
+                <option value="2" selected>Some college</option>
+                <option value="4">Bachelor's degree</option>
+                <option value="6">Graduate or professional degree</option>
+              </select>
+            </div>
+
+            <fieldset class="fieldset-group">
+              <legend>Height and weight <span class="optional-tag">(used to calculate BMI)</span></legend>
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="heightFt">Feet</label>
+                  <input type="number" id="heightFt" name="heightFt" inputmode="numeric" min="3" max="8" value="5" required aria-describedby="bmiError">
+                </div>
+                <div class="field">
+                  <label for="heightIn">Inches</label>
+                  <input type="number" id="heightIn" name="heightIn" inputmode="numeric" min="0" max="11" value="8" required aria-describedby="bmiError">
+                </div>
+                <div class="field">
+                  <label for="weightLbs">Weight (lbs)</label>
+                  <input type="number" id="weightLbs" name="weightLbs" inputmode="numeric" min="50" max="600" value="170" required aria-describedby="bmiError">
+                </div>
+              </div>
+              <p id="bmiError" class="field-error" role="alert" hidden></p>
+            </fieldset>
+          </section>
+
+          <!-- Section 3: Medical & Smoking -->
+          <section class="form-card" id="section-medical" aria-labelledby="step3-heading">
+            <h3 id="step3-heading" class="form-section-title">3. Medical and smoking history</h3>
+
+            <fieldset class="fieldset-group">
+              <legend>Medical history</legend>
+              <div class="form-grid-3">
+                <div class="field">
+                  <div class="label-row">
+                    <label for="copd">COPD diagnosis</label>
+                    <button type="button" id="copdHelpBtn" class="help-btn" aria-expanded="false" aria-controls="copdHelpText" aria-label="What is COPD?">?</button>
+                  </div>
+                  <select id="copd" name="copd">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="cancerHist">Prior cancer</label>
+                  <select id="cancerHist" name="cancerHist">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="familyHist">Family lung cancer</label>
+                  <select id="familyHist" name="familyHist">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                  </select>
+                </div>
+              </div>
+              <p id="copdHelpText" class="field-help" hidden>
+                COPD (Chronic Obstructive Pulmonary Disease) includes emphysema and chronic bronchitis, conditions that block airflow and cause shortness of breath.
+              </p>
+            </fieldset>
+
+            <div class="field">
+              <label for="smokingStatus">Smoking status</label>
+              <select id="smokingStatus" name="smokingStatus" required aria-describedby="smokingStatusError" class="form-input-track">
+                <option value="" disabled selected>Select status</option>
+                <option value="current">Current smoker</option>
+                <option value="former">Former smoker (quit)</option>
+                <option value="never">Never smoked</option>
+              </select>
+              <p id="smokingStatusError" class="field-error" role="alert" hidden></p>
+            </div>
+
+            <div id="smokingDetails" class="conditional-group" aria-live="polite" hidden>
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="cigsPerDay">Cigarettes per day</label>
+                  <input type="number" id="cigsPerDay" name="cigsPerDay" inputmode="numeric" min="1" max="100" value="20" placeholder="20" aria-describedby="cigsPerDayError">
+                  <p id="cigsPerDayError" class="field-error" role="alert" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="yearsSmoked">Years smoked</label>
+                  <input type="number" id="yearsSmoked" name="yearsSmoked" inputmode="numeric" min="1" max="70" placeholder="20" aria-describedby="yearsSmokedError">
+                  <p id="yearsSmokedError" class="field-error" role="alert" hidden></p>
+                </div>
+                <div class="field" id="yearsQuitContainer" hidden>
+                  <label for="yearsQuit">Years since quitting</label>
+                  <input type="number" id="yearsQuit" name="yearsQuit" inputmode="numeric" min="0" max="60" placeholder="5" aria-describedby="yearsQuitError">
+                  <p id="yearsQuitError" class="field-error" role="alert" hidden></p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 4: Barriers -->
+          <section class="form-card" id="section-action" aria-labelledby="step4-heading">
+            <h3 id="step4-heading" class="form-section-title">4. Barriers to care</h3>
+            <fieldset class="barrier-fieldset" aria-describedby="barrierError">
+              <legend>What is your biggest barrier to seeing a doctor right now?</legend>
+              <div class="barrier-grid">
+                <div class="barrier-option">
+                  <input type="radio" id="barrier-cost" name="barrier" value="cost" required class="form-input-track">
+                  <label for="barrier-cost">
+                    <span class="barrier-title">Cost</span>
+                    <span class="barrier-desc">Worried about scan or clinic bills</span>
+                  </label>
+                </div>
+                <div class="barrier-option">
+                  <input type="radio" id="barrier-transportation" name="barrier" value="transportation" class="form-input-track">
+                  <label for="barrier-transportation">
+                    <span class="barrier-title">Transportation</span>
+                    <span class="barrier-desc">No reliable ride to appointments</span>
+                  </label>
+                </div>
+                <div class="barrier-option">
+                  <input type="radio" id="barrier-fear" name="barrier" value="fear" class="form-input-track">
+                  <label for="barrier-fear">
+                    <span class="barrier-title">Fear</span>
+                    <span class="barrier-desc">Anxious about what a scan might find</span>
+                  </label>
+                </div>
+                <div class="barrier-option">
+                  <input type="radio" id="barrier-time" name="barrier" value="time" class="form-input-track">
+                  <label for="barrier-time">
+                    <span class="barrier-title">Time</span>
+                    <span class="barrier-desc">Hard to take hours off work</span>
+                  </label>
+                </div>
+                <div class="barrier-option barrier-option-wide">
+                  <input type="radio" id="barrier-none" name="barrier" value="none" class="form-input-track">
+                  <label for="barrier-none">
+                    <span class="barrier-title">No major barriers</span>
+                    <span class="barrier-desc">Ready to schedule if eligible</span>
+                  </label>
+                </div>
+              </div>
+              <p id="barrierError" class="field-error" role="alert" hidden></p>
+            </fieldset>
+          </section>
+
+          <div class="form-submit-area">
+            <p id="formGeneralError" class="field-error" role="alert" hidden></p>
+            <button type="submit" id="submitBtn" class="btn btn-primary btn-lg btn-block">
+              <span id="submitText">Calculate lung risk</span>
+            </button>
+            <p class="privacy-note">All inputs are anonymous. This tool provides educational risk estimates, not a medical diagnosis.</p>
+          </div>
+        </form>
+
+        <div class="section-footer-nav">
+          <button type="button" class="btn btn-secondary" data-view="equity-data">Skip to national data</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RESULTS ================= -->
+    <section id="results" class="view-section" aria-labelledby="resultTitle" hidden>
+      <div class="container">
+        <div id="resultHeader" class="result-banner" aria-live="polite">
+          <div class="result-main">
+            <p class="eyebrow" id="resultCategoryLabel">Risk summary</p>
+            <h2 id="resultTitle">Assessment results</h2>
+            <p id="resultDesc" class="lead">Complete the assessment form to view your clinical risk breakdown.</p>
+          </div>
+
+          <dl id="plcoStatsBar" class="stats-grid" hidden>
+            <div class="stat-box">
+              <dt>6-year risk</dt>
+              <dd id="plcoRiskPct">—</dd>
+            </div>
+            <div class="stat-box">
+              <dt>Estimated lung age</dt>
+              <dd id="plcoLungAge">—</dd>
+            </div>
+            <div class="stat-box">
+              <dt>Pack-years</dt>
+              <dd id="plcoPackYears">—</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside id="uspstfBanner" class="callout callout-info" hidden>
+          <h3 id="uspstfTitle">USPSTF screening eligibility</h3>
+          <p id="uspstfMsg"></p>
+          <p class="callout-meta">USPSTF 2021 criteria: Age 50 to 80, current smoker or quit within 15 years, and at least 20 pack-years.</p>
+        </aside>
+
+        <section id="actionPlanContainer" class="card section-block" aria-labelledby="actionPlanHeading" hidden>
+          <div class="section-head">
+            <h3 id="actionPlanHeading">Your personal action plan</h3>
+            <p class="muted">Steps tailored to your coverage and barriers.</p>
+          </div>
+          <div id="actionPlanList" class="action-list"></div>
+          <div id="actionPlanSuccess" class="callout callout-success" role="status" aria-live="polite" hidden>
+            <h4>All steps checked off</h4>
+            <p>Following through on screening and cessation steps substantially improves long-term outcomes.</p>
+          </div>
+        </section>
+
+        <section id="simulatorCard" class="card section-block" aria-labelledby="simulatorHeading" hidden>
+          <h3 id="simulatorHeading">See how changes affect your risk</h3>
+          <div class="simulator-controls">
+            <div class="switch-row">
+              <label for="simQuit">What if I quit smoking today?</label>
+              <input type="checkbox" id="simQuit" role="switch" class="toggle-input">
+            </div>
+            <div class="switch-row">
+              <label for="simScreen">What if I get an annual LDCT scan?</label>
+              <input type="checkbox" id="simScreen" role="switch" class="toggle-input">
+            </div>
+          </div>
+          <p id="simResult" class="callout callout-info" aria-live="polite">
+            Toggle either option above to compare projected outcomes.
+          </p>
+        </section>
+
+        <div class="two-col-asymmetric section-block">
+          <section class="card" aria-labelledby="breakdownHeading">
+            <h3 id="breakdownHeading">Your risk factors</h3>
+            <div id="riskBreakdownList" class="factor-list"></div>
+          </section>
+
+          <aside class="card card-contrast" aria-labelledby="smsHeading">
+            <h3 id="smsHeading">Annual text reminder</h3>
+            <p>Risk changes each year. Enter your mobile number for a single reminder next year to re-check your eligibility.</p>
+            <form id="smsForm" novalidate>
+              <div class="field">
+                <label for="smsInput">US mobile number</label>
+                <input
+                  type="tel"
+                  id="smsInput"
+                  name="phone"
+                  inputmode="tel"
+                  autocomplete="tel"
+                  placeholder="(555) 555-0123"
+                  required
+                  aria-describedby="smsStatus"
+                >
+              </div>
+              <button type="submit" id="smsBtn" class="btn btn-primary btn-block">Save reminder</button>
+              <p id="smsStatus" class="field-hint" role="status" aria-live="polite"></p>
+            </form>
+          </aside>
+        </div>
+
+        <section class="card section-block" aria-labelledby="centersHeading">
+          <h3 id="centersHeading">Screening centers near <span id="nearestZip">your area</span></h3>
+          <p class="muted">Confirm Medicare, Medicaid, or sliding-scale acceptance when calling to book a preventive low-dose CT.</p>
+          <div class="centers-grid">
+            <article class="center-card">
+              <p class="eyebrow">Primary hospital</p>
+              <h4 id="clinicCity1">Local Regional Hospital</h4>
+              <p class="muted">Main Outpatient Imaging Center</p>
+              <a id="clinicLink1" href="https://www.acr.org/Clinical-Resources/Lung-Cancer-Screening-Resources/LCS-Locator-Tool" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Find ACR center</a>
+            </article>
+            <article class="center-card">
+              <p class="eyebrow">Outpatient imaging</p>
+              <h4 id="clinicCity2">State Health Outpatient</h4>
+              <p class="muted">Diagnostic Radiology Network</p>
+              <a id="clinicLink2" href="https://www.google.com/maps/search/low+dose+ct+lung+screening" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Search on Maps</a>
+            </article>
+            <article class="center-card">
+              <p class="eyebrow">Sliding-scale partner</p>
+              <h4 id="clinicCity3">Community Health Network</h4>
+              <p class="muted">Federally Qualified Health Center (FQHC)</p>
+              <a id="clinicLink3" href="https://findahealthcenter.hrsa.gov/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Find free FQHC</a>
+            </article>
+          </div>
+        </section>
+
+        <div class="section-footer-nav">
+          <button type="button" class="btn btn-secondary" data-view="calculator">Retake or edit answers</button>
+          <button type="button" class="btn btn-primary" data-view="equity-data">View national zip data</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= NATIONAL EQUITY DATA ================= -->
+    <section id="equity-data" class="view-section" aria-labelledby="equity-title" hidden>
+      <div class="container">
+        <div class="page-intro">
+          <h2 id="equity-title">Zip code health equity report</h2>
+          <p class="lead">
+            Income, air quality, smoking prevalence, and insurance gaps vary sharply by neighborhood. Enter any 5-digit US zip code to pull live federal data.
+          </p>
+        </div>
+
+        <form id="equityForm" class="search-bar-card" novalidate>
+          <div class="field search-field">
+            <label for="equityZipInput">5-digit US zip code</label>
+            <input
+              type="text"
+              id="equityZipInput"
+              name="equityZip"
+              inputmode="numeric"
+              autocomplete="postal-code"
+              maxlength="5"
+              placeholder="46032"
+              required
+              aria-describedby="equityZipError"
+            >
+            <p id="equityZipError" class="field-error" role="alert" hidden></p>
+          </div>
+          <button type="submit" id="equitySubmitBtn" class="btn btn-primary btn-lg">Fetch live data</button>
+        </form>
+
+        <!-- Empty / initial state -->
+        <div id="equityEmpty" class="state-box">
+          <p>Enter a 5-digit zip code above to view live US Census, CDC PLACES, and air quality metrics for that community.</p>
+        </div>
+
+        <!-- Error state -->
+        <div id="equityError" class="callout callout-danger" role="alert" hidden>
+          <h3>Zip code not found</h3>
+          <p>We could not load public records for that zip code. Verify the 5-digit US postal code and try again.</p>
+        </div>
+
+        <!-- Loading skeleton state -->
+        <div id="equitySkeleton" class="skeleton-grid" aria-busy="true" aria-label="Loading zip code data" hidden>
+          <div class="skeleton-block skeleton-wide"></div>
+          <div class="skeleton-block"></div>
+          <div class="skeleton-block"></div>
+          <div class="skeleton-block"></div>
+        </div>
+
+        <!-- Success state -->
+        <div id="equityDashboardOutput" class="equity-output" aria-live="polite" hidden>
+          <div class="equity-summary-card">
+            <div class="equity-summary-copy">
+              <p class="eyebrow" id="eqNeighborhoodDisplay">—</p>
+              <h3 id="eqZipDisplay">Zip code: —</h3>
+              <p id="eqNarrative"></p>
+            </div>
+            <div class="score-ring-wrap">
+              <svg viewBox="0 0 36 36" class="score-ring" aria-hidden="true">
+                <path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                <path class="ring-value" id="eqScoreCircle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+              </svg>
+              <div class="score-ring-text">
+                <span class="score-label">Equity score</span>
+                <span class="score-number" id="eqScoreDisplay">—</span>
+              </div>
+            </div>
+          </div>
+
+          <section aria-labelledby="indicators-heading" class="section-block">
+            <h3 id="indicators-heading" class="sr-only">Local health and economic indicators</h3>
+            <div class="metrics-grid">
+              <article class="metric-card">
+                <div class="metric-head">
+                  <h4>Poverty rate</h4>
+                  <span class="metric-status" id="statusPoverty"></span>
+                </div>
+                <p class="metric-value" id="eqPoverty">—</p>
+                <p class="metric-source">Residents below poverty line (US Census ACS 5-year).</p>
+              </article>
+
+              <article class="metric-card">
+                <div class="metric-head">
+                  <h4>Air quality</h4>
+                  <span class="metric-status" id="statusAQI"></span>
+                </div>
+                <p class="metric-value" id="eqAQI">—</p>
+                <p class="metric-source">Live US AQI for zip coordinates (Open-Meteo).</p>
+              </article>
+
+              <article class="metric-card">
+                <div class="metric-head">
+                  <h4>Median income</h4>
+                  <span class="metric-status" id="statusIncome"></span>
+                </div>
+                <p class="metric-value" id="eqIncome">—</p>
+                <p class="metric-source">Estimated median household income (US Census).</p>
+              </article>
+
+              <article class="metric-card">
+                <div class="metric-head">
+                  <h4>Uninsured rate</h4>
+                  <span class="metric-status" id="statusUninsured"></span>
+                </div>
+                <p class="metric-value" id="eqUninsured">—</p>
+                <p class="metric-source">Residents without health coverage (US Census / CDC).</p>
+              </article>
+
+              <article class="metric-card">
+                <div class="metric-head">
+                  <h4>Adult smoking rate</h4>
+                  <span class="metric-status" id="statusSmoking"></span>
+                </div>
+                <p class="metric-value" id="eqSmoking">—</p>
+                <p class="metric-source">Estimated adult smoking prevalence (CDC PLACES).</p>
+              </article>
+
+              <article class="metric-card metric-card-cta">
+                <h4>Check local eligibility</h4>
+                <p>Use your zip code in the clinical calculator to locate certified CT screening facilities.</p>
+                <button type="button" class="btn btn-primary btn-sm" data-view="calculator">Check my risk</button>
+              </article>
+            </div>
+          </section>
+
+          <section class="card section-block" aria-labelledby="disparity-heading">
+            <h3 id="disparity-heading">Comparison to US averages</h3>
+            <div class="comparison-list">
+              <div class="comparison-item">
+                <div class="comparison-head">
+                  <span>Uninsured rate</span>
+                  <strong id="barValUnins">—</strong>
+                </div>
+                <div class="bar-track">
+                  <div id="barZipUnins" class="bar-fill"></div>
+                </div>
+                <p class="bar-caption">US average: 8.6%</p>
+              </div>
+
+              <div class="comparison-item">
+                <div class="comparison-head">
+                  <span>Adult smoking rate</span>
+                  <strong id="barValSmoke">—</strong>
+                </div>
+                <div class="bar-track">
+                  <div id="barZipSmoke" class="bar-fill"></div>
+                </div>
+                <p class="bar-caption">US average: 11.5%</p>
+              </div>
+            </div>
+            <p class="privacy-note">Data fetched directly from US Census Bureau, Open-Meteo AQI, and CDC PLACES APIs.</p>
+          </section>
+        </div>
+
+        <div class="section-footer-nav">
+          <button type="button" class="btn btn-primary" data-view="resources">Open financial guide</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FINANCIAL GUIDE ================= -->
+    <section id="resources" class="view-section" aria-labelledby="finance-title" hidden>
+      <div class="container">
+        <div class="page-intro">
+          <h2 id="finance-title">Financial guide</h2>
+          <p class="lead">Check federal coverage rules for low-dose CT scans and estimate time-off costs before booking.</p>
+        </div>
+
+        <div class="two-col-grid">
+          <section class="card" aria-labelledby="cost-calc-heading">
+            <h3 id="cost-calc-heading">Check your scan cost</h3>
+            <p>Select your insurer or coverage program to see preventive lung screening rules, prior authorization requirements, and expected out-of-pocket costs.</p>
+            <form id="costCalcForm" class="cost-calc-form" novalidate>
+              <div class="field">
+                <label for="costCalcInsurance">Insurance provider or coverage program</label>
+                <select id="costCalcInsurance" name="costCalcInsurance" required aria-describedby="costCalcError">
+                  <option value="" disabled selected>Select insurance provider or program</option>
+                  <optgroup label="Major National Insurers">
+                    <option value="uhc">UnitedHealthcare (UHC) — Commercial, Exchange &amp; MA</option>
+                    <option value="anthem_bcbs">Anthem / Elevance Health &amp; Blue Cross Blue Shield (BCBS)</option>
+                    <option value="aetna">Aetna (CVS Health) — CPB 0380</option>
+                    <option value="cigna">Cigna Healthcare</option>
+                    <option value="humana">Humana — Medicare Advantage &amp; Commercial</option>
+                    <option value="kaiser">Kaiser Permanente</option>
+                    <option value="centene_ambetter">Centene / Ambetter — Marketplace &amp; Medicaid</option>
+                    <option value="molina">Molina Healthcare</option>
+                    <option value="private">Other Private, Employer, or ACA Marketplace Plan</option>
+                  </optgroup>
+                  <optgroup label="Public &amp; Military Programs">
+                    <option value="medicare">Medicare Part B (Original Medicare — NCD 210.14)</option>
+                    <option value="medicare_advantage">Medicare Advantage (Part C Plans)</option>
+                    <option value="medicaid">Medicaid (State Fee-for-Service &amp; Expansion)</option>
+                    <option value="tricare">TRICARE (Military &amp; Families)</option>
+                    <option value="va">VA Health Care (Veterans Affairs)</option>
+                  </optgroup>
+                  <optgroup label="No Insurance &amp; Sliding Scale">
+                    <option value="uninsured">Uninsured / Self-Pay / FQHC Sliding Scale</option>
+                  </optgroup>
+                </select>
+                <p id="costCalcError" class="field-error" role="alert" hidden></p>
+              </div>
+              <div class="cost-form-actions">
+                <button type="submit" class="btn btn-primary">Check coverage</button>
+              </div>
+            </form>
+
+            <div id="costResult" class="result-subbox" aria-live="polite" hidden>
+              <div class="cost-row">
+                <span class="eyebrow">Estimated preventive copay</span>
+                <strong id="costAmount" class="cost-figure">$0</strong>
+              </div>
+              <p id="costProviderBadge" class="cost-provider-badge"></p>
+              <p id="costExplanation"></p>
+              <dl id="costDetailsGrid" class="cost-details-grid">
+                <div class="cost-detail-item">
+                  <dt>Eligibility criteria</dt>
+                  <dd id="costEligibility"></dd>
+                </div>
+                <div class="cost-detail-item">
+                  <dt>Prior auth &amp; order rules</dt>
+                  <dd id="costPriorAuth"></dd>
+                </div>
+                <div class="cost-detail-item">
+                  <dt>Billing &amp; watchouts</dt>
+                  <dd id="costBilling"></dd>
+                </div>
+                <div class="cost-detail-item">
+                  <dt>Next step to verify</dt>
+                  <dd id="costAction"></dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="wage-calc-heading">
+            <h3 id="wage-calc-heading">Estimate time off work</h3>
+            <p>Most appointments take 2 to 4 hours including transit, check-in, and the 10-minute scan.</p>
+            <form id="wageCalcForm" novalidate>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="wageHourly">Hourly wage ($)</label>
+                  <input type="number" id="wageHourly" name="wageHourly" inputmode="decimal" value="18" min="0" step="0.5">
+                </div>
+                <div class="field">
+                  <label for="wageHours">Hours missed</label>
+                  <input type="number" id="wageHours" name="wageHours" inputmode="decimal" value="3" min="0" max="12" step="0.5">
+                </div>
+              </div>
+              <!--<button type="submit" class="btn btn-secondary">Recalculate cost</button>-->
+            </form>
+
+            <div class="result-subbox" aria-live="polite">
+              <div class="cost-row">
+                <span class="eyebrow">Estimated appointment cost</span>
+                <strong id="lostWagesTotal" class="cost-figure">$54</strong>
+              </div>
+              <p>To lower missed wages, ask imaging centers for early-morning, evening, or Saturday slots, or check whether your employer offers paid preventive-care leave.</p>
+            </div>
+          </section>
+        </div>
+
+        <div class="section-footer-nav">
+          <button type="button" class="btn btn-primary" data-view="community">Browse community kits</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMMUNITY KITS ================= -->
+    <section id="community" class="view-section" aria-labelledby="community-title" hidden>
+      <div class="container">
+        <div class="page-intro">
+          <h2 id="community-title">Bring screening to your neighborhood</h2>
+          <p class="lead">Download print-ready, full-color PDF flyers and conversation guides with scannable QR codes built for local gathering spaces.</p>
+        </div>
+
+        <div class="two-col-grid">
+          <article class="card toolkit-card kit-barbershop">
+            <div class="kit-body">
+              <span class="kit-meta">2-Page PDF • US Letter 8.5&times;11</span>
+              <h3>Barbershop and salon kit</h3>
+              <p>Includes a full-color mirror poster with QR code, pack-year guide, and a chair-side conversation &amp; client FAQ sheet.</p>
+            </div>
+            <div class="toolkit-actions">
+              <a href="kits/lungiq-barbershop-salon-kit.pdf" download="LungIQ-Barbershop-Salon-Kit.pdf" class="btn btn-primary" data-toolkit="barbershop">Download barbershop PDF</a>
+              <a href="kits/lungiq-barbershop-salon-kit.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-toolkit="barbershop">Preview PDF</a>
+            </div>
+          </article>
+
+          <article class="card toolkit-card kit-faith">
+            <div class="kit-body">
+              <span class="kit-meta">2-Page PDF • US Letter 8.5&times;11</span>
+              <h3>Faith community guide</h3>
+              <p>Features a Lung Health Sunday flyer with ready-to-print bulletin blurb, plus a 3-week health ministry hosting checklist.</p>
+            </div>
+            <div class="toolkit-actions">
+              <a href="kits/lungiq-faith-community-guide.pdf" download="LungIQ-Faith-Community-Guide.pdf" class="btn btn-primary" data-toolkit="church">Download faith guide PDF</a>
+              <a href="kits/lungiq-faith-community-guide.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-toolkit="church">Preview PDF</a>
+            </div>
+          </article>
+
+          <article class="card toolkit-card kit-school">
+            <div class="kit-body">
+              <span class="kit-meta">2-Page PDF • US Letter 8.5&times;11</span>
+              <h3>Schools and staff rooms</h3>
+              <p>Break-room poster for teachers, bus drivers, and staff, paired with copy-paste PTA newsletter and wellness email templates.</p>
+            </div>
+            <div class="toolkit-actions">
+              <a href="kits/lungiq-schools-staff-kit.pdf" download="LungIQ-Schools-Staff-Kit.pdf" class="btn btn-primary" data-toolkit="school">Download school kit PDF</a>
+              <a href="kits/lungiq-schools-staff-kit.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-toolkit="school">Preview PDF</a>
+            </div>
+          </article>
+
+          <article class="card toolkit-card kit-public">
+            <div class="kit-body">
+              <span class="kit-meta">1-Page Poster PDF • US Letter 8.5&times;11</span>
+              <h3>Public spaces poster</h3>
+              <p>High-contrast civic bulletin board poster for libraries, rec centers, pools, and laundromats with oversized QR code and helpline strip.</p>
+            </div>
+            <div class="toolkit-actions">
+              <a href="kits/lungiq-public-spaces-poster.pdf" download="LungIQ-Public-Spaces-Poster.pdf" class="btn btn-primary" data-toolkit="publicspaces">Download public poster PDF</a>
+              <a href="kits/lungiq-public-spaces-poster.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-toolkit="publicspaces">Preview PDF</a>
+            </div>
+          </article>
+        </div>
+
+        <section class="card section-block" aria-labelledby="advocacy-heading">
+          <h3 id="advocacy-heading">Advocate for mobile screening</h3>
+          <p>Use local zip-code equity metrics to request mobile CT units and Medicaid transit outreach from elected officials.</p>
+          <div class="advocacy-actions">
+            <a href="https://www.usa.gov/elected-officials" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Find elected officials</a>
+            <a href="kits/lungiq-advocacy-fact-sheet.pdf" download="LungIQ-Advocacy-Fact-Sheet.pdf" class="btn btn-primary" data-toolkit="factsheet">Download advocacy PDF</a>
+            <a href="kits/lungiq-advocacy-fact-sheet.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-toolkit="factsheet">Preview PDF</a>
+          </div>
+        </section>
+
+        <div class="section-footer-nav">
+          <button type="button" class="btn btn-primary" data-view="chatbot">Open LungCoach</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LUNGCOACH SHELL ================= -->
+    <section id="chatbot" class="view-section" aria-labelledby="coach-title" hidden>
+      <div class="container container-narrow">
+        <div class="chat-shell">
+          <div class="chat-header">
+            <div>
+              <h2 id="coach-title">LungCoach</h2>
+              <p class="muted">Anonymous Q&amp;A for screening eligibility, costs, and local clinics.</p>
+            </div>
+            <button type="button" id="clearChatBtn" class="btn btn-secondary btn-sm">Clear chat</button>
+          </div>
+
+          <div id="chatThread" class="chat-thread" role="log" aria-live="polite" aria-relevant="additions">
+            <div class="chat-message chat-message-system" id="chatEmptyState">
+              <p>Ask a question about lung cancer risk, LDCT screening, coverage rules, or nearby clinics.</p>
+            </div>
+          </div>
+
+          <div id="suggestionChips" class="suggestion-row" aria-label="Suggested questions">
+            <button type="button" class="chip-btn" data-suggestion="Free screening near me">Free screening near me</button>
+            <button type="button" class="chip-btn" data-suggestion="Am I eligible for free screening?">Am I eligible?</button>
+            <button type="button" class="chip-btn" data-suggestion="How much will a scan cost?">Scan cost</button>
+            <button type="button" class="chip-btn" data-suggestion="What should my first step be?">First step</button>
+          </div>
+
+          <p id="chatStatus" class="chat-status" role="status" aria-live="polite" hidden></p>
+
+          <form id="chatForm" class="chat-composer" novalidate>
+            <label for="chatInput" class="sr-only">Ask LungCoach a question</label>
+            <input
+              type="text"
+              id="chatInput"
+              name="chatMessage"
+              maxlength="500"
+              placeholder="Ask about costs, screening, or quitting..."
+              autocomplete="off"
+              required
+            >
+            <button type="submit" id="chatSendBtn" class="btn btn-primary" aria-label="Send message" disabled>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+            </button>
+          </form>
+
+          <div class="chat-meta">
+            <span>Educational information only. Not medical advice.</span>
+            <span id="chatCharCount" aria-live="off">0/500</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand-name">LungIQ</span>
+        <p>Equitable lung cancer screening navigation built on the validated PLCOm2012 clinical model (Tammem&auml;gi et al., 2013).</p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Platform</h2>
+        <ul>
+          <li><button type="button" class="footer-link" data-view="calculator">Risk calculator</button></li>
+          <li><button type="button" class="footer-link" data-view="equity-data">National zip data</button></li>
+          <li><button type="button" class="footer-link" data-view="resources">Financial guide</button></li>
+          <li><button type="button" class="footer-link" data-view="community">Community kits</button></li>
+          <li><button type="button" class="footer-link" data-view="chatbot">LungCoach</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Helplines</h2>
+        <ul>
+          <li>National Crisis Line: <a href="tel:988">988</a></li>
+          <li>Tobacco Quitline: <a href="tel:18007848669">1-800-QUIT-NOW</a></li>
+          <li>American Cancer Society: <a href="tel:18002272345">1-800-227-2345</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Verified directories</h2>
+        <ul>
+          <li><a href="https://www.acr.org/Clinical-Resources/Lung-Cancer-Screening-Resources/LCS-Locator-Tool" target="_blank" rel="noopener noreferrer">ACR Screening Locator</a></li>
+          <li><a href="https://findahealthcenter.hrsa.gov/" target="_blank" rel="noopener noreferrer">HRSA Free Clinic Finder</a></li>
+          <li><a href="https://smokefree.gov/" target="_blank" rel="noopener noreferrer">Smokefree.gov</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 LungIQ Initiative. Educational use only; consult a qualified healthcare provider for clinical decisions.</p>
+    </div>
+  </footer>
+
+  <button type="button" id="backToTop" class="back-to-top" aria-label="Back to top" hidden>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <!-- Floating LungCoach Chat Widget -->
+  <button
+    type="button"
+    id="ai-chat-btn"
+    class="ai-chat-launcher"
+    aria-expanded="false"
+    aria-controls="ai-chat-box"
+    aria-label="Ask LungCoach about lung screening"
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+    <span>Ask LungCoach</span>
+  </button>
+
+  <section
+    id="ai-chat-box"
+    class="ai-chat-widget"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="ai-chat-title"
+    hidden
+  >
+    <header id="ai-chat-header" class="ai-chat-header">
+      <div>
+        <h2 id="ai-chat-title">LungCoach</h2>
+        <p class="ai-chat-subtitle">Screening, coverage &amp; clinic assistant</p>
+      </div>
+      <button type="button" id="ai-chat-close" class="ai-chat-close" aria-label="Close LungCoach chat">&times;</button>
+    </header>
+
+    <div id="ai-chat-disclaimer" class="ai-chat-disclaimer">
+      Educational info only &mdash; not medical advice.
+    </div>
+
+    <div id="ai-chat-messages" class="ai-chat-messages" role="log" aria-live="polite" aria-relevant="additions">
+      <div class="ai-msg ai-bot">
+        Hi! Ask me about lung cancer screening eligibility, $0 insurance coverage, low-dose CT scans, or local clinics.
+      </div>
+    </div>
+
+    <div class="ai-widget-chips" aria-label="Quick questions">
+      <button type="button" class="ai-widget-chip" data-widget-suggestion="Am I eligible for free lung screening?">Eligibility</button>
+      <button type="button" class="ai-widget-chip" data-widget-suggestion="How much does a low-dose CT scan cost?">Scan cost</button>
+      <button type="button" class="ai-widget-chip" data-widget-suggestion="Where can I find free or sliding-scale clinics?">Free clinics</button>
+    </div>
+
+    <form id="ai-chat-form" class="ai-chat-form" novalidate>
+      <label for="ai-chat-input" class="sr-only">Type a question for LungCoach</label>
+      <input
+        id="ai-chat-input"
+        type="text"
+        maxlength="500"
+        placeholder="Ask about eligibility, costs, or scans..."
+        autocomplete="off"
+        required
+      >
+      <button id="ai-chat-send" type="submit" class="ai-chat-send" aria-label="Send message">Send</button>
+    </form>
+  </section>
+</body>
+</html>
