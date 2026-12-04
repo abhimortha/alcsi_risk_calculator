@@ -1997,7 +1997,7 @@ select[aria-invalid="true"] {
 
 @media (min-width: 768px) {
   .footer-grid {
-    grid-template-columns: 1.4fr repeat(3, 1fr);
+    grid-template-columns: 1.25fr 0.75fr minmax(max-content, 1.3fr) 1fr;
   }
 }
 
@@ -2035,6 +2035,11 @@ select[aria-invalid="true"] {
   font-size: 0.8125rem;
   line-height: 1.45;
   color: var(--text-muted);
+}
+
+.helpline-list li,
+.helpline-list a {
+  white-space: nowrap;
 }
 
 .footer-link {
