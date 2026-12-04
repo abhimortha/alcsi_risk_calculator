@@ -126,17 +126,6 @@ function switchView(viewId) {
 
   setMobileMenu(false);
 
-  const chatLauncher = $("ai-chat-btn");
-  const chatBox = $("ai-chat-box");
-  if (chatLauncher) {
-    const onChatTab = viewId === "chatbot";
-    chatLauncher.hidden = onChatTab;
-    if (onChatTab && chatBox) {
-      chatBox.hidden = true;
-      chatLauncher.setAttribute("aria-expanded", "false");
-    }
-  }
-
   if (viewId === "calculator") {
     syncRetakePrompt();
   }
@@ -178,15 +167,6 @@ function initNavigation() {
       if (helpBtn && helpText && !helpText.hidden) {
         helpText.hidden = true;
         helpBtn.setAttribute("aria-expanded", "false");
-      }
-      const chatBox = $("ai-chat-box");
-      const chatLauncher = $("ai-chat-btn");
-      if (chatBox && !chatBox.hidden) {
-        chatBox.hidden = true;
-        if (chatLauncher) {
-          chatLauncher.setAttribute("aria-expanded", "false");
-          chatLauncher.focus();
-        }
       }
     }
   });
@@ -1665,7 +1645,7 @@ function initFinancialTools() {
 }
 
 /* ==========================================================================
-   10. LUNGCOACH (CLOUDFLARE WORKER + FLOATING WIDGET + FULL TAB)
+   10. LUNGCOACH (CLOUDFLARE WORKER + DEDICATED TAB)
    ========================================================================== */
 function appendChatMessage(type, text) {
   const thread = $("chatThread");
@@ -1677,17 +1657,6 @@ function appendChatMessage(type, text) {
   thread.append(msg);
   thread.scrollTop = thread.scrollHeight;
   return msg;
-}
-
-function appendWidgetMessage(type, text) {
-  const container = $("ai-chat-messages");
-  if (!container) return null;
-  const div = document.createElement("div");
-  div.className = `ai-msg ${type === "user" ? "ai-user" : type === "error" ? "ai-bot-error" : "ai-bot"}`;
-  div.textContent = text;
-  container.append(div);
-  container.scrollTop = container.scrollHeight;
-  return div;
 }
 
 function buildLungCoachFallback(message, riskCtx) {
@@ -1750,65 +1719,7 @@ async function requestLungCoachReply(message) {
   }
 }
 
-function initFloatingChatWidget() {
-  const launcher = $("ai-chat-btn");
-  const box = $("ai-chat-box");
-  const closeBtn = $("ai-chat-close");
-  const form = $("ai-chat-form");
-  const input = $("ai-chat-input");
-  const sendBtn = $("ai-chat-send");
-  if (!launcher || !box || !form || !input) return;
-
-  const setOpen = (open) => {
-    box.hidden = !open;
-    launcher.setAttribute("aria-expanded", String(open));
-    if (open) input.focus();
-  };
-
-  launcher.addEventListener("click", () => setOpen(box.hidden));
-  if (closeBtn) {
-    closeBtn.addEventListener("click", () => {
-      setOpen(false);
-      launcher.focus();
-    });
-  }
-
-  box.addEventListener("click", (e) => {
-    const chip = e.target.closest("[data-widget-suggestion]");
-    if (!chip) return;
-    input.value = chip.dataset.widgetSuggestion;
-    form.requestSubmit();
-  });
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const message = input.value.trim();
-    if (!message) return;
-
-    appendWidgetMessage("user", message);
-    input.value = "";
-    if (sendBtn) sendBtn.disabled = true;
-    const thinking = appendWidgetMessage("bot", "Thinking...");
-
-    try {
-      const { reply } = await requestLungCoachReply(message);
-      if (thinking) thinking.textContent = reply;
-    } catch {
-      if (thinking) {
-        thinking.className = "ai-msg ai-bot-error";
-        thinking.textContent = "Unable to reach LungCoach right now. Please try again.";
-      }
-    } finally {
-      if (sendBtn) sendBtn.disabled = false;
-      const container = $("ai-chat-messages");
-      if (container) container.scrollTop = container.scrollHeight;
-    }
-  });
-}
-
 function initLungCoach() {
-  initFloatingChatWidget();
-
   const form = $("chatForm");
   const input = $("chatInput");
   const sendBtn = $("chatSendBtn");
