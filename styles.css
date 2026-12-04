@@ -2064,8 +2064,19 @@ select[aria-invalid="true"] {
   margin-top: var(--space-3);
   padding-top: var(--space-2);
   border-top: 1px solid var(--border);
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
+  line-height: 1.4;
   color: var(--text-muted);
+}
+
+.footer-bottom p {
+  max-width: none;
+}
+
+@media (min-width: 640px) {
+  .footer-bottom p {
+    white-space: nowrap;
+  }
 }
 
 .back-to-top {
